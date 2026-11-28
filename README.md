@@ -7,7 +7,7 @@ three extensions. Brave keeps its **default fonts** — nothing here sets a font
 
 ```bash
 ./install.sh                                # asks which extensions, and for sudo once (the policy file)
-./install.sh --extensions=vimium,bitwarden  # exactly these (or all / none), no question
+./install.sh --extensions=vimium-c,bitwarden # exactly these (or all / none), no question
 ./install.sh --dry-run                      # show what it would do
 ```
 
@@ -40,8 +40,8 @@ what applies the smaller UI and the settings.
 | No Rewards, Wallet, VPN or Leo AI (and no buttons for them) | policy |
 | No password manager, autofill, P3A, stats ping, web discovery, metrics, prefetch | policy |
 | Brave never asks to be the default browser | policy |
-| Vimium, Bitwarden, Wappalyzer (+ Keepa, opt-in) — installed and pinned | policy |
-| Vimium's hint/vomnibar colours, same as Firefox | `vimium-settings.json` |
+| Vimium C, Bitwarden, Wappalyzer (+ Keepa, opt-in) — installed and pinned | policy |
+| Vimium C's hint/HUD colours, same as Firefox | `vimium-c-settings.json` |
 
 The keys are Brave's own shortcuts (brave://settings/system/shortcuts), so they
 work everywhere: on `brave://` pages, the new tab, and with the address bar
@@ -70,8 +70,8 @@ Restart Brave from the menu. The default zoom follows the scale by itself.
 | `launch.sh` | what the menu entry runs: applies the profile if Brave is closed, then starts it scaled |
 | `keybindings.jq` | the Firefox keys, added to Brave's shortcut table |
 | `extensions.conf` | the three extension IDs |
-| `vimium-settings.json` | Vimium's CSS; `unmap <c-d>` so Ctrl+d reaches Brave |
-| `vimium-sync.mjs` | writes that JSON into Brave's storage for Vimium (a LevelDB) |
+| `vimium-c-settings.json` | Vimium C's CSS (it does not bind Ctrl+d, so that reaches Brave) |
+| `vimium-c-sync.mjs` | writes that JSON into Brave's sync storage for Vimium C (a LevelDB) |
 | `brave.local.example` | the per-machine UI scale |
 
 ## What Firefox has and Brave can't
@@ -87,3 +87,7 @@ Restart Brave from the menu. The default zoom follows the scale by itself.
   run it with Brave closed.
 - On a brand-new profile the keys arrive on the **second** start: Brave builds
   its shortcut table on the first one, and the keys are added to that table.
+- Vimium C reads its synced settings only on its **first install**, then keeps its own
+  copy. So `vimium-c-settings.json` seeds a fresh install; change it later in Vimium C's
+  options, or remove and reinstall Vimium C to read the file again.
+- The policy removes and blocks the original Vimium: with Vimium C, both would grab every key.
