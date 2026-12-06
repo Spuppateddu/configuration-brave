@@ -94,6 +94,7 @@ build_policy() {
     # The original Vimium is removed and blocked: with Vimium C both would grab every key.
     ext="$(jq '.["dbepggeogbaibhgnhhndojpepiihcmeb"] = { installation_mode: "removed" }' <<< "$ext")"
     # Rewards, Wallet, VPN and Leo AI off: their toolbar buttons go away too.
+    # DefaultSearchProvider*: the address bar searches DuckDuckGo, not Brave Search.
     jq -n --argjson ext "$ext" '{
         ExtensionSettings: $ext,
         BraveRewardsDisabled: true,
@@ -103,6 +104,11 @@ build_policy() {
         BraveP3AEnabled: false,
         BraveStatsPingEnabled: false,
         BraveWebDiscoveryEnabled: false,
+        DefaultSearchProviderEnabled: true,
+        DefaultSearchProviderName: "DuckDuckGo",
+        DefaultSearchProviderKeyword: "duckduckgo.com",
+        DefaultSearchProviderSearchURL: "https://duckduckgo.com/?q={searchTerms}",
+        DefaultSearchProviderSuggestURL: "https://duckduckgo.com/ac/?q={searchTerms}&type=list",
         PasswordManagerEnabled: false,
         AutofillAddressEnabled: false,
         AutofillCreditCardEnabled: false,
