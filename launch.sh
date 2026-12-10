@@ -61,7 +61,8 @@ apply_vimium() {
     [[ -d "$BLE_CHROME_NODE_MODULES/classic-level" ]] && command -v node >/dev/null \
         || { echo "classic-level not installed — run install.sh; Vimium C settings skipped" >&2; return 1; }
     printf 'vimium-c settings %s\n' "$(node "$REPO/vimium-c-sync.mjs" \
-        "$PROFILE/Sync Extension Settings/$VIMIUMC_ID" "$REPO/vimium-c-settings.json")"
+        "$PROFILE/Sync Extension Settings/$VIMIUMC_ID" "$REPO/vimium-c-settings.json" \
+        "$REPO/vimium-c-colors.local.css" "$PROFILE/Local Extension Settings/$VIMIUMC_ID" | paste -sd, -)"
 }
 
 apply_only=false

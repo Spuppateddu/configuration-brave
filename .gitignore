@@ -10,3 +10,6 @@
 
 # This machine's UI scale (see brave.local.example)
 brave.local
+
+# This machine's Vimium C colours, written from best-linux-environment's settings.local.
+vimium-c-colors.local.css
